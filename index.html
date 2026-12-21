@@ -355,6 +355,49 @@
   .finale .script{font-size:clamp(3rem,10vw,5.6rem);line-height:1}
   .finale p{color:rgba(251,245,233,.8);font-style:italic;font-size:1.25rem;margin:.4em 0 0}
 
+  /* guest book: a cream page at the very end where visitors sign their name and leave a note */
+  .gbook{margin:clamp(50px,8vw,90px) auto 0;max-width:760px;background:var(--paper);color:var(--ink);text-align:center;
+    padding:clamp(30px,6vw,60px) clamp(20px,6vw,64px);position:relative;box-shadow:0 30px 60px -24px rgba(0,0,0,.75);
+    background-image:radial-gradient(ellipse at top,rgba(255,255,255,.7),transparent 60%),linear-gradient(var(--paper),#efe3c8)}
+  .gbook::before{content:"";position:absolute;inset:12px;border:1px solid rgba(156,118,49,.55);pointer-events:none}
+  .gbook::after{content:"";position:absolute;inset:17px;border:1px solid rgba(156,118,49,.25);pointer-events:none}
+  .gbook>*{position:relative;z-index:1}
+  .gbook .caps{color:var(--gold-lo)}
+  .gbook h2{margin:6px 0 4px;font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.1;color:var(--wine)}
+  .gb-lede{font-style:italic;color:#6b5a40;font-size:clamp(1.1rem,2.3vw,1.25rem);margin:0 auto 22px;max-width:30em}
+  .gb-form{display:grid;gap:14px;text-align:left;max-width:520px;margin:0 auto}
+  .gb-form label{display:grid;gap:4px;font-family:var(--caps);letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:var(--gold-lo)}
+  .gb-form input,.gb-form textarea{font:inherit;font-family:var(--serif);letter-spacing:0;text-transform:none;font-size:1.2rem;color:var(--ink);
+    width:100%;border:0;border-bottom:1px solid rgba(156,118,49,.6);border-radius:0;background:transparent;padding:6px 2px;resize:vertical}
+  /* the note box is ruled like a page in a guest book */
+  .gb-form textarea{line-height:1.6em;min-height:calc(4 * 1.6em + 12px);
+    background-image:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),rgba(156,118,49,.28) calc(1.6em - 1px) 1.6em);background-attachment:local;background-position:0 6px}
+  .gb-form input:focus,.gb-form textarea:focus{outline:none;border-bottom-color:var(--wine);box-shadow:0 1px 0 var(--wine)}
+  .gb-form ::placeholder{color:rgba(107,90,64,.55);font-style:italic}
+  .gb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+  .gb-sign{justify-self:center;display:inline-flex;align-items:center;gap:10px;margin-top:6px;cursor:pointer;
+    font-family:var(--caps);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--gold-hi);
+    padding:13px 26px 13px 20px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(135deg,#8a1428,#5b0816);
+    box-shadow:0 10px 22px -10px rgba(91,8,22,.9),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .gb-sign svg{width:22px;height:22px;flex:none}
+  .gb-sign:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(91,8,22,.95),0 0 0 4px rgba(217,178,95,.18),inset 0 1px 0 rgba(255,255,255,.18)}
+  .gb-sign:active{transform:translateY(1px) scale(.98)}
+  .gb-sign:focus{outline:none}.gb-sign:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--wine)}
+  .gb-sign[disabled]{opacity:.6;cursor:wait}
+  .gb-status{min-height:1.4em;margin:0;text-align:center;font-style:italic;color:#6b5a40}
+  .gb-list{list-style:none;margin:clamp(26px,5vw,40px) 0 0;padding:0;text-align:left}
+  .gb-list li{padding:16px 4px 14px;border-top:1px dashed rgba(156,118,49,.45);animation:rise .6s ease both}
+  .gb-list li:first-child{border-top:1px solid rgba(156,118,49,.55)}
+  .gb-msg{margin:0;font-size:clamp(1.12rem,2.3vw,1.25rem);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+  .gb-by{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+  .gb-by b{font-family:var(--script);font-weight:400;font-size:clamp(1.8rem,5vw,2.2rem);line-height:1.1;color:var(--wine);overflow-wrap:anywhere}
+  .gb-by b::before{content:"— ";font-family:var(--serif);font-size:1.1rem;color:var(--gold-lo)}
+  .gb-by small{font-family:var(--caps);letter-spacing:.18em;text-transform:uppercase;font-size:.62rem;color:var(--gold-lo)}
+  /* Farsi notes and names: right to left, in Nastaliq */
+  .gb-msg[dir=rtl]{text-align:right;font-family:"IranNastaliq",Gulzar,"Noto Nastaliq Urdu","Geeza Pro",serif;font-size:clamp(1.4rem,4vw,1.75rem);line-height:1.9}
+  .gb-by b[dir=rtl]{font-family:"IranNastaliq",Gulzar,serif;font-size:clamp(1.6rem,4.6vw,2rem);line-height:1.6}
+  .gb-empty{text-align:center;font-style:italic;color:#8a7656;border-top:1px solid rgba(156,118,49,.55)}
+
   /* music toggle */
   #sound{position:fixed;z-index:60;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;cursor:pointer;display:none;
     border:1px solid rgba(246,226,164,.6);background:rgba(11,18,48,.85);color:var(--gold-hi);padding:0}
@@ -740,6 +783,24 @@
       </svg>
       <span class="tapnote">Pop the cork</span>
     </button>
+  </section>
+
+  <!-- guest book: visitors sign with their name and a note (stored in a Google Sheet; see GUESTBOOK_URL in the script) -->
+  <section class="gbook reveal" id="guestbook" aria-labelledby="gbTitle">
+    <div class="caps">Our guest book</div>
+    <h2 id="gbTitle">Sign before you go</h2>
+    <p class="gb-lede">Write us a little something and sign your name. Everyone who opens the card can read it.</p>
+    <form class="gb-form" id="gbForm" novalidate>
+      <label>Your name<input name="name" id="gbName" maxlength="40" dir="auto" autocomplete="name" placeholder="Who's signing?" required></label>
+      <label>Your note<textarea name="msg" id="gbMsg" maxlength="600" rows="4" dir="auto" placeholder="A memory, a wish, a hello…" required></textarea></label>
+      <input class="gb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="gb-sign" type="submit" id="gbSign">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2.5C13 3 7.6 8.4 6 15.2l-1.6 1.6.9.9 1.7-1.7C13.6 14.6 19.4 9.6 21 3c.1-.3-.2-.6-.5-.5Z" fill="#f6e2a4"/><path d="M7.4 15.6C10 11.5 13.4 8 17.5 5.4" stroke="#9c7631" stroke-width="1" fill="none"/><path d="M3 21.5h9" stroke="#d9b25f" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Sign the book
+      </button>
+      <p class="gb-status" id="gbStatus" role="status" aria-live="polite"></p>
+    </form>
+    <ol class="gb-list" id="gbList" aria-label="Notes in the guest book"></ol>
   </section>
 </main>
 
@@ -1633,6 +1694,79 @@ document.querySelectorAll(".letter p").forEach(p => {
     s.style.transitionDelay = (300 + wi++ * 30) + "ms"; p.append(s);
   });
 });
+
+/* ============ GUEST BOOK ============
+   Notes are kept in a Google Sheet through a tiny Apps Script web app (tools/guestbook.gs has the
+   script and the 3-minute setup). Paste its /exec URL below. Until then the book still works, but
+   notes stay on the signer's own device only. */
+const GUESTBOOK_URL = "";
+(function guestbook() {
+  const form = document.getElementById("gbForm"), list = document.getElementById("gbList"),
+    status = document.getElementById("gbStatus"), nameIn = document.getElementById("gbName"),
+    msgIn = document.getElementById("gbMsg"), btn = document.getElementById("gbSign");
+  const MINE = "gb-mine-v1", WHO = "gb-name"; // notes signed on this device (kept until the sheet has them) + the signer's name
+  const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (_) { return []; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  let shared = [];
+  try { nameIn.value = localStorage.getItem(WHO) || toName; } catch (_) { nameIn.value = toName; }
+
+  function when(t) {
+    const d = new Date(t); if (isNaN(d)) return "";
+    return d.toLocaleDateString(undefined, { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() && { year: "numeric" }) });
+  }
+  function row(e) {
+    const li = document.createElement("li"), p = document.createElement("p"), by = document.createElement("div"),
+      b = document.createElement("b"), sm = document.createElement("small");
+    p.className = "gb-msg"; p.textContent = e.msg; if (RTL.test(e.msg)) p.dir = "rtl";
+    b.textContent = e.name; if (RTL.test(e.name)) b.dir = "rtl";
+    sm.textContent = when(e.t); by.className = "gb-by"; by.append(b, sm); li.append(p, by);
+    return li;
+  }
+  function render() {
+    const ids = new Set(shared.map(e => e.id)), mine = load(MINE).filter(e => !ids.has(e.id));
+    const all = mine.concat(shared).sort((a, b) => new Date(b.t) - new Date(a.t));
+    list.replaceChildren(...all.map(row));
+    if (!all.length) { const li = document.createElement("li"); li.className = "gb-empty"; li.textContent = "No signatures yet. Be the first!"; list.append(li); }
+  }
+  async function post(e) {
+    const r = await fetch(GUESTBOOK_URL, { method: "POST", body: JSON.stringify({ ...e, to: toName }) }); // plain-text body: no CORS preflight
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "rejected");
+  }
+  async function refresh() {
+    if (!GUESTBOOK_URL) return render();
+    try {
+      const j = await (await fetch(GUESTBOOK_URL + "?list=1", { cache: "no-store" })).json();
+      if (j.ok) shared = j.entries || [];
+    } catch (_) {}
+    const ids = new Set(shared.map(e => e.id)), pending = load(MINE).filter(e => !ids.has(e.id));
+    save(MINE, pending); render();
+    for (const e of pending) post(e).then(() => { shared.push(e); save(MINE, load(MINE).filter(x => x.id !== e.id)); render(); }, () => {}); // retry notes that didn't make it last time
+  }
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (form.website.value) return; // bots fill the hidden field
+    const name = nameIn.value.trim().slice(0, 40), msg = msgIn.value.trim().slice(0, 600);
+    if (!name) { status.textContent = "Please add your name."; nameIn.focus(); return; }
+    if (!msg) { status.textContent = "Write a few words first."; msgIn.focus(); return; }
+    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name, msg, t: new Date().toISOString() };
+    save(MINE, load(MINE).concat(e)); try { localStorage.setItem(WHO, name); } catch (_) {}
+    msgIn.value = ""; render();
+    const r = btn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 46, .8); burst(r.left + r.width / 2, r.top, 18, 1, "rose");
+    list.firstElementChild?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    if (!GUESTBOOK_URL) { status.textContent = "Signed! Thank you, " + name + "."; return; }
+    btn.disabled = true; status.textContent = "Signing…";
+    try {
+      await post(e); shared.push(e); save(MINE, load(MINE).filter(x => x.id !== e.id));
+      status.textContent = "Signed! Thank you, " + name + ".";
+    } catch (_) {
+      status.textContent = "Saved on this device for now. It'll be added to the book next time you open the card.";
+    }
+    btn.disabled = false;
+  });
+  refresh();
+})();
 
 if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
   /* desktop: a faint trail of gold dust follows the pointer */
