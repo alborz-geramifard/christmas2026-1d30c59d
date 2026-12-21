@@ -249,17 +249,46 @@
   .tw{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 6px var(--gold-hi);animation:twinkle 2.6s ease-in-out infinite}
   .skycv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #wishMsg{transition:opacity .5s}
-  .wishbtn,.giftwrap,.toast{cursor:pointer}
-  .btn{margin-top:14px;font-family:var(--caps);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--navy);
-    background:var(--foil);background-size:200% 100%;border:0;padding:11px 22px;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.8);
-    transition:transform .25s, background-position .8s}
-  .btn:hover{transform:translateY(-2px);background-position:100% 0}
-  /* buttons invite a tap: a soft gold halo breathes out and a glint of light sweeps across the foil */
-  .btn{position:relative;overflow:hidden;animation:btnhalo 2.6s ease-out infinite}
-  .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;pointer-events:none;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:btnsweep 3.2s 1s ease-in-out infinite}
-  @keyframes btnhalo{0%{box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 0 rgba(246,226,164,.55)}70%,100%{box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 12px rgba(246,226,164,0)}}
-  @keyframes btnsweep{0%{left:-60%}35%,100%{left:130%}}
+  .giftwrap,.toast{cursor:pointer}
+  /* icon buttons (wishing star, champagne bottle): no pill, just a lively thing that begs to be tapped, like the tree star and the gift */
+  .iconbtn{position:relative;border:0;background:none;padding:0;margin:10px 0 0;cursor:pointer;color:inherit;font:inherit;vertical-align:top;
+    -webkit-tap-highlight-color:transparent;display:inline-flex;flex-direction:column;align-items:center;gap:2px;touch-action:manipulation}
+  .iconbtn:focus{outline:none}
+  .iconbtn:focus-visible svg{filter:drop-shadow(0 0 6px #fff3c4) drop-shadow(0 0 14px #f6e2a4)}
+  .iconbtn svg{display:block;overflow:visible}
+  .iconbtn .tapnote{font-family:var(--caps);letter-spacing:.24em;text-transform:uppercase;font-size:.66rem;color:var(--gold-hi);opacity:.85;animation:hintglow 1.8s ease-in-out infinite}
+
+  /* wishing star: floats gently with a sparkle trail; a tap makes it twinkle while the real comet crosses the sky */
+  .wishstar svg{width:150px;height:102px}
+  /* star + tail move together: .wflight floats gently, the tail sways and glints */
+  .wishstar .wflight{transform-box:view-box;transform-origin:138px 64px;animation:starfloat 3.2s ease-in-out infinite}
+  .wishstar:hover .wflight{animation-duration:1.8s}
+  .wishstar .wstar{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 8px rgba(246,226,164,.55))}
+  .wishstar .wtail,.wishstar .wdeco{transform-box:view-box;transform-origin:124px 52px;animation:tailsway 3.2s ease-in-out infinite}
+  .wishstar .glint{stroke:#fff;stroke-width:2.4;stroke-dasharray:3 97;stroke-dashoffset:0;animation:glint-run 1.9s linear infinite}
+  .wishstar .glint.g2{animation-delay:-.9s}
+  .wishstar .dust circle{animation:twinkle 1.8s ease-in-out infinite}
+  .wishstar .dust circle:nth-child(2n){animation-delay:.5s}.wishstar .dust circle:nth-child(3n){animation-delay:1s}
+  .wishstar .spk{transform-box:fill-box;transform-origin:center;animation:spark 1.8s ease-in-out infinite}
+  .wishstar .spk.s2{animation-delay:.6s}.wishstar .spk.s3{animation-delay:1.2s}
+  /* a tap doesn't throw the star away (the real comet is crossing the sky): it just gives a little twinkle, a warm glow and quicker glints */
+  .wishstar.sent .wstar{animation:starnudge .7s ease-out,starglow 1.4s ease-in-out}
+  .wishstar.sent .glint{animation-duration:.8s}
+
+  /* champagne: the bottle rattles with the cork peeking up and bubbles fizzing; a tap pops the cork and the sky fills with fireworks */
+  .bubbly svg{width:96px;height:128px}
+  .bubbly .bottle{transform-box:fill-box;transform-origin:50% 100%;animation:rattle 2.8s ease-in-out infinite}
+  .bubbly:hover .bottle{animation-duration:1.2s}
+  .bubbly .cork{transform-box:fill-box;transform-origin:50% 100%;animation:corkpeek 2.8s ease-in-out infinite}
+  .bubbly:hover .cork{animation-duration:1.2s}
+  .bubbly .fz{transform-box:fill-box;transform-origin:center;animation:fizz 1.6s ease-in infinite;opacity:0}
+  .bubbly .fz:nth-child(2){animation-delay:.4s}.bubbly .fz:nth-child(3){animation-delay:.8s}.bubbly .fz:nth-child(4){animation-delay:1.2s}
+  .bubbly .spray circle{opacity:0;transform-box:fill-box;transform-origin:center}
+  .bubbly.popped .cork{animation:corkfly 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+  .bubbly.popped .bottle{animation:recoil .5s ease-out}
+  .bubbly.popped .spray circle{animation:spray .9s ease-out forwards}
+  .bubbly.popped .fz{opacity:0;animation:none}
+  .bubbly.reset .cork{animation:corkback .5s cubic-bezier(.2,1.6,.4,1)}
 
   /* tree */
   .tree svg{width:min(200px,70%);height:auto;overflow:visible}
@@ -358,6 +387,21 @@
     20%{transform:translateY(-11px) rotate(-4deg)}
     28%{transform:translateY(-4px) rotate(2deg)}
     46%{transform:translateY(-5px) rotate(1.5deg)}}
+  @keyframes starfloat{0%,100%{transform:none}50%{transform:translate(2px,-5px) rotate(-2deg)}}
+  @keyframes tailsway{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
+  @keyframes starglow{0%,100%{filter:drop-shadow(0 0 8px rgba(246,226,164,.55))}50%{filter:drop-shadow(0 0 16px rgba(246,226,164,.9))}}
+  @keyframes starnudge{0%,100%{transform:none}35%{transform:scale(1.12) rotate(-8deg)}70%{transform:scale(.98) rotate(3deg)}}
+  @keyframes glint-run{0%{stroke-dashoffset:0;opacity:0}10%{opacity:.9}70%{opacity:.6}100%{stroke-dashoffset:-90;opacity:0}}
+  @keyframes spark{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+  @keyframes rattle{0%,46%,100%{transform:rotate(-8deg)}
+    6%{transform:rotate(-14deg)}12%{transform:rotate(-2deg) translateY(-3px)}18%{transform:rotate(-15deg)}24%{transform:rotate(-1deg) translateY(-4px)}
+    30%{transform:rotate(-13deg)}36%{transform:rotate(-4deg) translateY(-2px)}42%{transform:rotate(-9deg)}}
+  @keyframes corkpeek{0%,42%,100%{transform:none}10%,30%{transform:translateY(-5px) rotate(-6deg)}20%{transform:translateY(-8px) rotate(5deg)}36%{transform:translateY(-2px)}}
+  @keyframes fizz{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--fx,0),-34px) scale(1);opacity:0}}
+  @keyframes corkfly{0%{transform:none;opacity:1}100%{transform:translate(70px,-260px) rotate(520deg);opacity:0}}
+  @keyframes corkback{0%{transform:translateY(-14px) scale(0);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes recoil{0%{transform:rotate(-8deg)}25%{transform:rotate(-2deg) translateY(6px) scale(1.04,.94)}100%{transform:rotate(-8deg)}}
+  @keyframes spray{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(1.2);opacity:0}}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
   @keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-13deg)}35%{transform:rotate(11deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(5deg)}}
   @keyframes gsnow{from{transform:translateY(-8px) rotate(0)}to{transform:translateY(96px) rotate(240deg)}}
@@ -499,8 +543,51 @@
           <span class="tw" style="left:22%;top:72%;animation-delay:1.6s"></span><span class="tw" style="left:86%;top:60%;animation-delay:.9s"></span>
         </div>
         <h3 class="foil">Make a wish</h3>
-        <p id="wishMsg">Whisper it, then send it to the stars.</p>
-        <button class="btn" id="wishBtn">Send a star</button>
+        <p id="wishMsg">Whisper it, then tap the star to send it.</p>
+        <button class="iconbtn wishstar" id="wishBtn" aria-label="Send your wish on a shooting star">
+          <svg viewBox="0 0 180 122" aria-hidden="true">
+            <defs>
+              <linearGradient id="wsGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e7c77a"/><stop offset="1" stop-color="#b58a3c"/></linearGradient>
+              <linearGradient id="wsTrail" gradientUnits="userSpaceOnUse" x1="124" y1="50" x2="4" y2="96"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e7c77a" stop-opacity=".85"/><stop offset="1" stop-color="#d9b25f" stop-opacity=".35"/></linearGradient>
+            </defs>
+            <g class="wflight">
+              <!-- the tail, after a hand-drawn shooting star: a fan of fine curved streaks that break into dashes and dots,
+                   strewn with little stars, sparkles and rings; it all travels with the star -->
+              <g class="wtail" fill="none" stroke="url(#wsTrail)" stroke-linecap="round">
+                <path d="M117 41 Q96 56 34 58" pathLength="100" stroke-width="1.3" stroke-dasharray="46 4 10 4 5 4 2 5 1 100" opacity="0.8"/>
+                <path d="M119 47 Q98 70 14 72" pathLength="100" stroke-width="1.8" stroke-dasharray="58 4 12 3 6 4 2 100" opacity="0.95"/>
+                <path d="M121 52 Q100 86 4 88" pathLength="100" stroke-width="2.2" stroke-dasharray="64 3 14 4 6 5 1.5 100" opacity="1"/>
+                <path d="M123 57 Q104 100 10 102" pathLength="100" stroke-width="1.8" stroke-dasharray="54 5 12 4 4 4 1.5 100" opacity="0.95"/>
+                <path d="M126 61 Q110 110 36 113" pathLength="100" stroke-width="1.4" stroke-dasharray="48 4 8 4 3 5 1 100" opacity="0.85"/>
+                <path d="M129 64 Q118 112 76 118" pathLength="100" stroke-width="1.1" stroke-dasharray="40 5 6 5 2 100" opacity="0.7"/>
+                <path class="glint" d="M119 47 Q98 70 14 72" pathLength="100"/>
+                <path class="glint g2" d="M123 57 Q104 100 10 102" pathLength="100"/>
+              </g>
+              <g class="wdeco" fill="#fff3c4">
+                <g transform="translate(96 32)"><path class="spk " d="M0 -5 Q1.1 -1.1 5 0 Q1.1 1.1 0 5 Q-1.1 1.1 -5 0 Q-1.1 -1.1 0 -5Z"/></g>
+                <g transform="translate(58 40)"><path class="spk s2" d="M0 -4 Q0.88 -0.88 4 0 Q0.88 0.88 0 4 Q-0.88 0.88 -4 0 Q-0.88 -0.88 0 -4Z"/></g>
+                <g transform="translate(30 74)"><path class="spk s3" d="M0 -6 Q1.32 -1.32 6 0 Q1.32 1.32 0 6 Q-1.32 1.32 -6 0 Q-1.32 -1.32 0 -6Z"/></g>
+                <g transform="translate(66 96)"><path class="spk " d="M0 -5 Q1.1 -1.1 5 0 Q1.1 1.1 0 5 Q-1.1 1.1 -5 0 Q-1.1 -1.1 0 -5Z"/></g>
+                <g transform="translate(100 110)"><path class="spk s2" d="M0 -4 Q0.88 -0.88 4 0 Q0.88 0.88 0 4 Q-0.88 0.88 -4 0 Q-0.88 -0.88 0 -4Z"/></g>
+                <g transform="translate(18 104)"><path class="spk s3" d="M0 -3.5 Q0.77 -0.77 3.5 0 Q0.77 0.77 0 3.5 Q-0.77 0.77 -3.5 0 Q-0.77 -0.77 0 -3.5Z"/></g>
+                <g transform="translate(150 74)"><path class="spk s2" d="M0 -4.5 Q0.99 -0.99 4.5 0 Q0.99 0.99 0 4.5 Q-0.99 0.99 -4.5 0 Q-0.99 -0.99 0 -4.5Z"/></g>
+                <polygon class="spk s3" points="80.0,41.5 81.2,44.4 84.3,44.6 81.9,46.6 82.6,49.6 80.0,48.0 77.4,49.6 78.1,46.6 75.7,44.6 78.8,44.4" stroke-linejoin="round"/>
+                <polygon class="spk " points="44.0,88.0 45.1,90.5 47.8,90.8 45.7,92.6 46.4,95.2 44.0,93.8 41.6,95.2 42.3,92.6 40.2,90.8 42.9,90.5" stroke-linejoin="round"/>
+                <polygon class="spk s2" points="160.0,12.0 161.1,14.5 163.8,14.8 161.7,16.6 162.4,19.2 160.0,17.8 157.6,19.2 158.3,16.6 156.2,14.8 158.9,14.5" stroke-linejoin="round"/>
+                <g class="dust" fill="none" stroke="#f6e2a4" stroke-width="1">
+                  <circle cx="74" cy="62" r="1.6"/><circle cx="40" cy="60" r="1.3"/><circle cx="86" cy="104" r="1.6"/><circle cx="24" cy="90" r="1.2"/><circle cx="110" cy="80" r="1.3"/>
+                </g>
+              </g>
+              <g class="wstar">
+                <g transform="translate(138 38) scale(.66) translate(-60 -56)">
+                  <polygon points="60,20 70,44.2 96.1,46.3 76.2,63.3 82.3,88.7 60,75 37.7,88.7 43.8,63.3 23.9,46.3 50,44.2" fill="url(#wsGold)" stroke="url(#wsGold)" stroke-width="9" stroke-linejoin="round"/>
+                  <path d="M50 38 Q55 30 60 28" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+                  <path d="M44 66 L37 82 M76 66 L83 82" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -621,7 +708,38 @@
     <div class="divider">✦</div>
     <div class="script foil">Here's to 2027</div>
     <p>Wishing you a joyful Christmas and a beautiful New Year.</p>
-    <button class="btn" id="celebrate">Celebrate</button>
+    <button class="iconbtn bubbly" id="celebrate" aria-label="Pop the champagne and celebrate with fireworks">
+      <svg viewBox="0 0 96 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="chGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c6b4c"/><stop offset=".45" stop-color="#174a33"/><stop offset="1" stop-color="#0b2a1c"/></linearGradient>
+          <linearGradient id="chGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d9b25f"/><stop offset="1" stop-color="#9c7631"/></linearGradient>
+        </defs>
+        <g class="spray" fill="#fff3c4">
+          <circle cx="48" cy="22" r="3" style="--sx:-30px;--sy:-34px"/><circle cx="48" cy="22" r="2.4" style="--sx:-12px;--sy:-46px"/>
+          <circle cx="48" cy="22" r="3.2" style="--sx:8px;--sy:-50px"/><circle cx="48" cy="22" r="2.2" style="--sx:26px;--sy:-40px"/>
+          <circle cx="48" cy="22" r="2.6" style="--sx:38px;--sy:-22px"/><circle cx="48" cy="22" r="2" style="--sx:-40px;--sy:-16px"/>
+          <circle cx="48" cy="22" r="1.8" fill="#e0566a" style="--sx:-22px;--sy:-56px"/><circle cx="48" cy="22" r="1.8" fill="#6a7fd0" style="--sx:20px;--sy:-60px"/>
+        </g>
+        <g class="bottle">
+          <g class="fizzes" fill="#fff3c4">
+            <circle class="fz" cx="46" cy="14" r="2" style="--fx:-6px"/><circle class="fz" cx="50" cy="14" r="1.6" style="--fx:5px"/>
+            <circle class="fz" cx="48" cy="16" r="1.4" style="--fx:-2px"/><circle class="fz" cx="49" cy="15" r="2.2" style="--fx:8px"/>
+          </g>
+          <g class="cork">
+            <rect x="42" y="10" width="12" height="16" rx="3.5" fill="#c99a5b"/><ellipse cx="48" cy="11" rx="6.5" ry="2.6" fill="#e2b979"/>
+            <path d="M43 18h10M43 22h10" stroke="#9c7631" stroke-width="1"/>
+          </g>
+          <path d="M41 26 H55 V46 C55 56 70 60 70 76 V118 Q70 124 64 124 H32 Q26 124 26 118 V76 C26 60 41 56 41 46 Z" fill="url(#chGlass)"/>
+          <path d="M40 24 H56 V46 C56 50 58 53 60 55 H36 C38 53 40 50 40 46 Z" fill="url(#chGold)"/>
+          <path d="M40 34 H56" stroke="#9c7631" stroke-width="1.2" opacity=".7"/>
+          <rect x="30" y="80" width="36" height="28" rx="4" fill="#fbf5e9"/>
+          <rect x="32.5" y="82.5" width="31" height="23" rx="2.5" fill="none" stroke="#d9b25f" stroke-width="1.2"/>
+          <text x="48" y="98.5" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#7a1224" font-style="italic">2027</text>
+          <path d="M31 70 V116" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+        </g>
+      </svg>
+      <span class="tapnote">Pop the cork</span>
+    </button>
   </section>
 </main>
 
@@ -1337,7 +1455,9 @@ document.getElementById("wishBtn").addEventListener("click", e => {
   if (ctx) { // a soft rising shimmer as it flies
     [76, 79, 84, 88, 91, 96].forEach((n, i) => chime(F(n), ctx.currentTime + i * .16, 1.8, .18));
   }
-  e.currentTarget.textContent = "Send another ✦";
+  const b = e.currentTarget; // the icon stays put (the comet is the show): a little twinkle and glow
+  clearTimeout(b._t); b.classList.remove("sent"); void b.offsetWidth; b.classList.add("sent");
+  b._t = setTimeout(() => b.classList.remove("sent"), 1500);
   wishMsg.style.opacity = 0;
   setTimeout(() => { wishMsg.textContent = "Your wish is on its way across the sky."; wishMsg.style.opacity = 1; }, 1800);
 });
@@ -1413,8 +1533,20 @@ function openGift() {
 giftWrap.addEventListener("click", openGift);
 giftWrap.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openGift()));
 
-document.getElementById("celebrate").addEventListener("click", () => {
+/* a soft synthesized cork pop: a quick falling "thup" with a breath of fizz */
+function corkPop(t) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(140, t + .09);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .2);
+  [88, 93, 96].forEach((n, i) => chime(F(n), t + .12 + i * .07, 1.2, .14));
+}
+document.getElementById("celebrate").addEventListener("click", e => {
   initAudio(); ctx.resume(); fwMediaInit(); loadFireworks();
+  const b = e.currentTarget;
+  clearTimeout(b._t); b.classList.remove("popped", "reset"); void b.offsetWidth; b.classList.add("popped");
+  b._t = setTimeout(() => { b.classList.remove("popped"); b.classList.add("reset"); b._t = setTimeout(() => b.classList.remove("reset"), 600); }, 2600);
+  corkPop(ctx.currentTime + .02);
   const hues = ["gold", "rose", "gold", "white", "rose", "gold", "gold"];
   hues.forEach((h, i) => setTimeout(() => rocket(innerWidth * (.12 + Math.random() * .76), innerHeight * (.14 + Math.random() * .3), h), i * 320));
 });
