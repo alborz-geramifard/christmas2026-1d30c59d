@@ -253,12 +253,27 @@
     background:var(--foil);background-size:200% 100%;border:0;padding:11px 22px;cursor:pointer;box-shadow:0 8px 18px -8px rgba(0,0,0,.8);
     transition:transform .25s, background-position .8s}
   .btn:hover{transform:translateY(-2px);background-position:100% 0}
+  /* buttons invite a tap: a soft gold halo breathes out and a glint of light sweeps across the foil */
+  .btn{position:relative;overflow:hidden;animation:btnhalo 2.6s ease-out infinite}
+  .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:btnsweep 3.2s 1s ease-in-out infinite}
+  @keyframes btnhalo{0%{box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 0 rgba(246,226,164,.55)}70%,100%{box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 12px rgba(246,226,164,0)}}
+  @keyframes btnsweep{0%{left:-60%}35%,100%{left:130%}}
 
   /* tree */
   .tree svg{width:min(200px,70%);height:auto;overflow:visible}
   .orn{cursor:pointer;transform-box:fill-box;transform-origin:50% 0;transition:filter .3s}
   .orn:hover{filter:brightness(1.25)}
   .orn.ring{animation:ring 1.2s ease-out}
+  /* idle: the baubles take turns giving a little swing and a bright glint, so they look tappable */
+  .orn:not(.ring){animation:ornidle 4.8s ease-in-out infinite}
+  .orn[data-n="1"]:not(.ring){animation-delay:.8s}.orn[data-n="2"]:not(.ring){animation-delay:1.6s}.orn[data-n="3"]:not(.ring){animation-delay:2.4s}.orn[data-n="4"]:not(.ring){animation-delay:3.2s}.orn[data-n="5"]:not(.ring){animation-delay:4s}
+  .orn .glint{pointer-events:none;transform-box:fill-box;transform-origin:center;opacity:0;animation:ornglint 4.8s ease-in-out infinite;animation-delay:inherit}
+  @keyframes ornidle{0%,24%,100%{transform:rotate(0);filter:none}
+    5%{transform:rotate(10deg);filter:brightness(1.3) drop-shadow(0 0 4px rgba(246,226,164,.9))}
+    10%{transform:rotate(-8deg);filter:brightness(1.2) drop-shadow(0 0 3px rgba(246,226,164,.7))}
+    15%{transform:rotate(5deg)}20%{transform:rotate(-2deg)}}
+  @keyframes ornglint{0%,3%,22%,100%{opacity:0;transform:scale(.2) rotate(0)}10%{opacity:1;transform:scale(1.15) rotate(45deg)}}
   .bulb{animation:twinkle 2.4s ease-in-out infinite}
   .topstar{transform-box:fill-box;transform-origin:center;animation:pulsestar 3s ease-in-out infinite;cursor:pointer}
   .tree svg.lit .bulb{animation-duration:.35s;filter:drop-shadow(0 0 4px #fff3c4)}
@@ -1164,6 +1179,13 @@ function ornamentFx(o) {
   });
 }
 const rung = new Set(), treeHint = document.querySelector(".tree .hint"), treeHintText = treeHint.innerHTML;
+/* a little four-point glint on each bauble (animated by CSS while idle) */
+document.querySelectorAll(".orn circle").forEach(c => {
+  const x = +c.getAttribute("cx") - 3, y = +c.getAttribute("cy") - 3.5, g = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  g.setAttribute("class", "glint"); g.setAttribute("fill", "#fff");
+  g.setAttribute("d", `M${x} ${y - 5}Q${x + .7} ${y - .7} ${x + 5} ${y}Q${x + .7} ${y + .7} ${x} ${y + 5}Q${x - .7} ${y + .7} ${x - 5} ${y}Q${x - .7} ${y - .7} ${x} ${y - 5}Z`);
+  c.after(g);
+});
 document.querySelectorAll(".orn").forEach(o => o.addEventListener("click", e => {
   o.classList.remove("ring"); void o.getBBox(); o.classList.add("ring");
   if (ctx) chime(F(SCALE[+o.dataset.n] + 12), ctx.currentTime, 2, .4);
