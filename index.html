@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400&display=swap" rel="stylesheet">
 <!-- Images: the page uses hero.jpg / us.jpg when present (fast), else falls back to the big PNGs.
      Make the JPGs once with:
      sips -s format jpeg -s formatOptions 78 -Z 1800 hero.png --out hero.jpg
@@ -184,15 +184,29 @@
   .letter::after{content:"";position:absolute;inset:17px;border:1px solid rgba(156,118,49,.25);pointer-events:none}
   .letter h2{margin:0 0 12px;font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,7vw,3.8rem);line-height:1.1}
   .letter p{font-size:clamp(1.15rem,2.4vw,1.35rem);line-height:1.65;margin:0 0 1em}
-  .letter p:first-of-type::first-letter{font-family:var(--caps);float:left;font-size:3.3em;line-height:.85;padding:6px 10px 0 0;color:var(--wine)}
+  .letter>p:first-of-type::first-letter{font-family:var(--caps);float:left;font-size:3.3em;line-height:.85;padding:6px 10px 0 0;color:var(--wine)}
   .letter .ps{font-style:italic;color:#6b5a40;font-size:1.08rem}
   .letter .w{opacity:0;filter:blur(3px);transition:opacity .6s ease,filter .6s ease}
   .letter.in .w{opacity:1;filter:none}
-  .letter .wax{position:absolute;left:clamp(22px,6vw,66px);bottom:clamp(26px,5.5vw,54px);width:clamp(66px,11vw,84px);height:auto;transform:rotate(-9deg);
+  /* the wax seal closes the letter once, centred under the Farsi */
+  .letter .wax{display:block;margin:clamp(22px,4vw,34px) auto 0;width:clamp(70px,12vw,90px);height:auto;transform:rotate(-9deg);
     filter:drop-shadow(0 6px 8px rgba(60,20,10,.35))}
   .letter .sig{margin-top:18px;text-align:right}
   .letter .sig .script{font-size:clamp(2.2rem,6vw,3rem);color:var(--wine);display:block;line-height:1}
   .letter .sig .caps{color:var(--gold-lo)}
+  /* Farsi version, right-to-left, under the English */
+  .letter .fa-rule{display:flex;align-items:center;gap:14px;margin:clamp(26px,5vw,40px) 0 clamp(18px,4vw,28px);color:var(--gold-lo)}
+  .letter .fa-rule::before,.letter .fa-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(156,118,49,.6),transparent)}
+  .letter .fa{direction:rtl;text-align:right;font-family:Vazirmatn,"Geeza Pro",Tahoma,sans-serif}
+  .letter .fa h2{font-family:"Noto Nastaliq Urdu",Vazirmatn,serif;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:2;margin:0 0 6px}
+  .letter .fa p{font-size:clamp(1.02rem,2.2vw,1.18rem);line-height:2.05;font-weight:300}
+  .letter .fa .ps{font-style:normal}
+  .letter .fa .sig{text-align:left}
+  .letter .fa .sig .script{font-family:"Noto Nastaliq Urdu",Vazirmatn,serif;font-size:clamp(1.5rem,4vw,2rem);line-height:2.1}
+  .letter .fa .sig .fa-from{font-family:Vazirmatn,sans-serif;color:var(--gold-lo);font-size:1rem;letter-spacing:0}
+  .letter .fa .w{transition-duration:.6s}
+  .letter.in .fa:not(.in) .w{opacity:0;filter:blur(3px)}
+  .letter .fa.in .w{opacity:1;filter:none}
 
   /* Trio of vignettes */
   .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,28px)}
@@ -376,6 +390,17 @@
       <span class="script">With love,</span>
       <span class="caps from-name">Nastaran &amp; Alborz</span>
     </div>
+    <div class="fa-rule" aria-hidden="true">&#10086;</div>
+    <div class="fa reveal" lang="fa" dir="rtl">
+      <h2><span class="to-name-fa">دوستان عزیز</span>،</h2>
+      <p>امسال ما را از دل کوه‌ها و دریاچه‌ها و بادهای بی‌امان گذراند؛ اما زیباترین بخش هر ماجرا این بود که می‌دانستیم کسانی مثل شما بخشی از داستان ما هستند.</p>
+      <p>امیدواریم کریسمس‌تان گرم و آسوده باشد، سفره‌تان پربرکت، و سال پیش رو برایتان سلامتی، خنده و لحظه‌های ماندگار فراوان به همراه بیاورد.</p>
+      <p class="ps">پی‌نوشت: یلدایتان هم مبارک؛ امیدواریم بلندترین شب سال، شیرین‌ترین انارها را برایتان بیاورد.</p>
+      <div class="sig">
+        <span class="script">با عشق،</span>
+        <span class="fa-from">نسترن و البرز</span>
+      </div>
+    </div>
     <img class="wax" src="seal.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </article>
 
@@ -543,6 +568,7 @@ document.querySelectorAll(".from-name").forEach(e => e.textContent = FROM);
 if (toName) {
   document.getElementById("coverFor").textContent = "For " + toName;
   document.querySelectorAll(".to-name").forEach(e => e.textContent = toName);
+  document.querySelectorAll(".to-name-fa").forEach(e => e.textContent = toName + " عزیز");
   document.querySelector(".to-comma").textContent = ", " + toName;
   document.title = "Merry Christmas, " + toName;
 }
@@ -1357,6 +1383,7 @@ topStar.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") &&
 /* letter: the words settle onto the page like ink when it scrolls into view */
 let wi = 0;
 document.querySelectorAll(".letter p").forEach(p => {
+  if (p.closest(".fa") && !p.previousElementSibling.matches("p")) wi = 0; // the Farsi inks in on its own when it scrolls into view
   const words = p.textContent.split(/(\s+)/); p.textContent = "";
   words.forEach(w => {
     if (!w.trim()) { p.append(w); return; }
