@@ -28,8 +28,9 @@
      sips -s format jpeg -s formatOptions 78 -Z 1600 us.png   --out us.jpg -->
 <link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
 <style>
-  /* IranNastaliq (OFL-1.1, fonts/IranNastaliq-OFL.txt): classic Persian Nastaliq for the Farsi letter */
-  @font-face{font-family:"IranNastaliq";src:url(fonts/IranNastaliq.woff2) format("woff2");font-display:swap}
+  /* IranNastaliq (OFL-1.1, fonts/IranNastaliq-OFL.txt): classic Persian Nastaliq for the Farsi letter.
+     Its broken Apple-only shaping tables (morx/feat/prop) are stripped so iPhone/Mac Safari use the OpenType ones. */
+  @font-face{font-family:"IranNastaliq";src:url(fonts/IranNastaliq.woff2?v=2) format("woff2");font-display:swap}
   :root{
     --navy:#0b1230; --navy-2:#141d48; --wine:#6d0f1f; --cream:#fbf5e9; --paper:#f6eedc;
     --ink:#2a2218; --gold:#d9b25f; --gold-hi:#f6e2a4; --gold-lo:#9c7631; --pine:#123d2b;
