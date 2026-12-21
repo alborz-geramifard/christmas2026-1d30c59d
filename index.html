@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&family=Gulzar&display=swap" rel="stylesheet">
 <!-- Images: the page uses hero.jpg / us.jpg when present (fast), else falls back to the big PNGs.
      Make the JPGs once with:
      sips -s format jpeg -s formatOptions 78 -Z 1800 hero.png --out hero.jpg
@@ -195,15 +195,23 @@
   .letter .sig .script{font-size:clamp(2.2rem,6vw,3rem);color:var(--wine);display:block;line-height:1}
   .letter .sig .caps{color:var(--gold-lo)}
   /* Farsi version, right-to-left, under the English */
-  .letter .fa-rule{display:flex;align-items:center;gap:14px;margin:clamp(26px,5vw,40px) 0 clamp(18px,4vw,28px);color:var(--gold-lo)}
-  .letter .fa-rule::before,.letter .fa-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(156,118,49,.6),transparent)}
-  .letter .fa{direction:rtl;text-align:right;font-family:Vazirmatn,"Geeza Pro",Tahoma,sans-serif}
-  .letter .fa h2{font-family:"Noto Nastaliq Urdu",Vazirmatn,serif;font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:2;margin:0 0 6px}
-  .letter .fa p{font-size:clamp(1.02rem,2.2vw,1.18rem);line-height:2.05;font-weight:300}
-  .letter .fa .ps{font-style:normal}
-  .letter .fa .sig{text-align:left}
-  .letter .fa .sig .script{font-family:"Noto Nastaliq Urdu",Vazirmatn,serif;font-size:clamp(1.5rem,4vw,2rem);line-height:2.1}
-  .letter .fa .sig .fa-from{font-family:Vazirmatn,sans-serif;color:var(--gold-lo);font-size:1rem;letter-spacing:0}
+  /* Farsi version: Nastaliq calligraphy in an illuminated gold frame */
+  .letter .fa{position:relative;direction:rtl;text-align:right;font-family:Gulzar,"Noto Nastaliq Urdu","Geeza Pro",serif;
+    margin:clamp(34px,6vw,52px) 0 0;padding:clamp(26px,5vw,40px) clamp(16px,4.5vw,38px) clamp(18px,4vw,30px);
+    border:1px solid rgba(156,118,49,.6);outline:1px solid rgba(156,118,49,.3);outline-offset:-7px;
+    background:radial-gradient(ellipse at 50% 0%,rgba(217,178,95,.16),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(109,15,31,.06),transparent 60%)}
+  .letter .fa::before,.letter .fa::after{content:"❁";position:absolute;left:50%;transform:translateX(-50%);padding:0 10px;
+    background:var(--paper);color:var(--gold-lo);font:20px/1 var(--serif)}
+  .letter .fa::before{top:-11px}
+  .letter .fa::after{bottom:-11px;content:"۞";font-size:18px}
+  .letter .fa h2{font-family:Gulzar,"Noto Nastaliq Urdu",serif;font-size:clamp(2.3rem,7vw,3.3rem);line-height:1.9;margin:0 0 4px;text-align:center;
+    background:linear-gradient(100deg,#6d0f1f 0%,#9c2a2a 35%,#b8862f 55%,#6d0f1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+  .letter .fa p{font-size:clamp(1.25rem,3.6vw,1.65rem);line-height:2.35;margin:0 0 .6em;color:#2e1d10}
+  .letter .fa .ps{font-style:normal;color:#6b4a2a;font-size:clamp(1.12rem,3.2vw,1.3rem)}
+  .letter .fa .sig{text-align:left;margin-top:6px}
+  .letter .fa .sig .script{font-family:Gulzar,serif;font-size:clamp(1.9rem,5.5vw,2.5rem);line-height:1.8;color:var(--wine)}
+  .letter .fa .sig .fa-from{font-family:Gulzar,serif;color:var(--gold-lo);font-size:clamp(1.2rem,3.4vw,1.45rem);line-height:1.8}
   .letter .fa .w{transition-duration:.6s}
   .letter.in .fa:not(.in) .w{opacity:0;filter:blur(3px)}
   .letter .fa.in .w{opacity:1;filter:none}
@@ -390,7 +398,6 @@
       <span class="script">With love,</span>
       <span class="caps from-name">Nastaran &amp; Alborz</span>
     </div>
-    <div class="fa-rule" aria-hidden="true">&#10086;</div>
     <div class="fa reveal" lang="fa" dir="rtl">
       <h2><span class="to-name-fa">دوستان عزیز</span>،</h2>
       <p>امسال ما را از دل کوه‌ها و دریاچه‌ها و بادهای بی‌امان گذراند؛ اما زیباترین بخش هر ماجرا این بود که می‌دانستیم کسانی مثل شما بخشی از داستان ما هستند.</p>
