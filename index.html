@@ -1699,7 +1699,7 @@ document.querySelectorAll(".letter p").forEach(p => {
    Notes are kept in a Google Sheet through a tiny Apps Script web app (tools/guestbook.gs has the
    script and the 3-minute setup). Paste its /exec URL below. Until then the book still works, but
    notes stay on the signer's own device only. */
-const GUESTBOOK_URL = "";
+const GUESTBOOK_URL = "https://script.google.com/macros/s/AKfycbzJE-R4D19f3H4CrStfM6niFk3KEF-r2Xbvq4le5Zb4epJhAOAm5K0RtLUu6fmjtZri/exec";
 (function guestbook() {
   const form = document.getElementById("gbForm"), list = document.getElementById("gbList"),
     status = document.getElementById("gbStatus"), nameIn = document.getElementById("gbName"),
