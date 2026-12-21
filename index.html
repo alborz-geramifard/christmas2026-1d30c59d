@@ -90,7 +90,27 @@
   .topstar:focus-visible{filter:drop-shadow(0 0 6px #fff3c4) drop-shadow(0 0 12px #f6e2a4)}
   .giftwrap:focus-visible{box-shadow:inset 0 0 0 2px rgba(246,226,164,.7),0 0 0 1px rgba(0,0,0,.45)}
   .seal:focus-visible{outline:2px solid var(--gold-hi);outline-offset:6px;border-radius:50%}
-  .seal-hint{display:block;margin-top:12px;color:rgba(251,245,233,.75);font-style:italic;font-size:1.05rem;opacity:0;animation:rise .7s .55s ease forwards}
+  .seal-hint{display:block;margin-top:14px;color:var(--gold-hi);font-style:italic;font-size:clamp(1.2rem,4.6vw,1.45rem);letter-spacing:.02em;
+    text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 18px rgba(246,226,164,.35);opacity:0;animation:rise .7s .55s ease forwards, hintglow 1.8s 1.8s ease-in-out infinite}
+  /* make the seal impossible to miss: a soft heartbeat, gold ripples, and Santa's hand tapping it */
+  .seal-stage{position:relative;width:112px;margin:14px auto 0}
+  .seal-stage .seal{margin:0 auto}
+  .seal img{animation:sealbeat 1.8s 1.8s ease-in-out infinite;transform-origin:50% 50%}
+  .seal-ring{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;pointer-events:none;
+    border:2px solid rgba(246,226,164,.75);box-shadow:0 0 14px rgba(246,226,164,.45),inset 0 0 10px rgba(246,226,164,.3);
+    opacity:0;animation:sealring 1.8s 1.8s ease-out infinite}
+  .seal-ring.r2{animation-delay:2.15s}
+  /* the fingertip is the image's bottom-right corner; it rests on the seal's upper-left rim */
+  .santa-hand{position:absolute;right:calc(100% - 12px);bottom:calc(100% - 38px);width:165px;z-index:2;pointer-events:none;
+    transform-origin:100% 100%;transform:rotate(-12deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));
+    opacity:0;animation:handin .9s 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .santa-hand img{display:block;width:100%;height:auto;animation:handtap 1.8s 1.9s ease-in-out infinite}
+  @keyframes handin{from{opacity:0;transform:translate(-46px,-18px) rotate(-12deg)}to{opacity:1;transform:rotate(-12deg)}}
+  @keyframes handtap{0%,55%,100%{transform:translate(-11px,-5px)}14%{transform:translate(0,0)}22%{transform:translate(-5px,-2px)}32%{transform:translate(0,0)}44%{transform:translate(-9px,-4px)}}
+  @keyframes sealbeat{0%,55%,100%{transform:scale(1)}14%{transform:scale(.95)}20%{transform:scale(1.05)}32%{transform:scale(.95)}38%{transform:scale(1.05)}}
+  @keyframes sealring{0%{opacity:0;transform:scale(.9)}12%{opacity:.95}100%{opacity:0;transform:scale(1.85)}}
+  @keyframes hintglow{0%,100%{opacity:.82}50%{opacity:1}}
+  @media (max-width:420px){.santa-hand{width:114px}}
   /* narrow / portrait screens: show the whole artwork so the lettering isn't cropped */
   @media (max-aspect-ratio:4/3){
     .cover-img{object-fit:contain;object-position:50% 34%;animation:none}
@@ -253,7 +273,9 @@
   /* gift */
   /* margin-top leaves room for the snow globe so the frame never clips it (cards are short on phones) */
   .gift{position:relative;width:140px;height:130px;margin-top:140px;transition:transform .4s;isolation:isolate}
-  .gift:not(.open){animation:jiggle 2.4s ease-in-out infinite}
+  /* until it's opened, the gift hops eagerly: a crouch, a big hop with the lid lifting to peek, a little bounce, then a rest */
+  .gift:not(.open){animation:eager 2.8s ease-in-out infinite;transform-origin:50% 100%}
+  .gift:not(.open) .lid,.gift:not(.open) .bow{animation:lidpeek 2.8s ease-in-out infinite}
   /* layers: lid/bow (open) < snow globe < box + ribbons, so the globe is never covered by the flying lid */
   .gift .box,.gift .rh{z-index:4}
   /* a snow globe rises out of the box */
@@ -307,7 +329,18 @@
   @keyframes starping{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.5);opacity:0}}
   @keyframes ring{0%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
   @keyframes pulsestar{0%,100%{filter:drop-shadow(0 0 4px var(--gold-hi))}50%{filter:drop-shadow(0 0 14px var(--gold-hi))}}
-  @keyframes jiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}90%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+  @keyframes eager{0%,62%,100%{transform:none;filter:none}
+    7%{transform:scale(1.05,.92)}
+    19%{transform:translateY(-24px) scale(.97,1.04);filter:drop-shadow(0 0 18px rgba(246,226,164,.55))}
+    31%{transform:translateY(0) scale(1.06,.93)}
+    38%{transform:none}
+    45%{transform:translateY(-9px) rotate(-1.5deg);filter:drop-shadow(0 0 10px rgba(246,226,164,.35))}
+    52%{transform:translateY(0) scale(1.03,.97)}
+    57%{transform:none}}
+  @keyframes lidpeek{0%,9%,36%,62%,100%{transform:none}
+    20%{transform:translateY(-11px) rotate(-4deg)}
+    28%{transform:translateY(-4px) rotate(2deg)}
+    46%{transform:translateY(-5px) rotate(1.5deg)}}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
   @keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-13deg)}35%{transform:rotate(11deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(5deg)}}
   @keyframes gsnow{from{transform:translateY(-8px) rotate(0)}to{transform:translateY(96px) rotate(240deg)}}
@@ -332,7 +365,12 @@
   <div class="cover-foot">
     <div class="caps">A holiday greeting · Christmas 2026</div>
     <p class="cover-for script foil" id="coverFor">For You</p>
-    <button class="seal" id="seal" aria-label="Open your card"><img src="seal.png" alt="" decoding="async" fetchpriority="high"></button>
+    <div class="seal-stage">
+      <span class="seal-ring" aria-hidden="true"></span><span class="seal-ring r2" aria-hidden="true"></span>
+      <button class="seal" id="seal" aria-label="Open your card"><img src="seal.png" alt="" decoding="async" fetchpriority="high"></button>
+      <!-- Santa's gloved hand (santa-hand.png), reaching in from the left and tapping the seal -->
+      <span class="santa-hand" aria-hidden="true"><img src="santa-hand.png" alt="" decoding="async"></span>
+    </div>
     <span class="seal-hint">Break the seal to open</span>
   </div>
 </div>
