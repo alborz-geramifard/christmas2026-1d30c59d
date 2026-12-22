@@ -839,6 +839,54 @@ if (toName) {
   document.title = "Merry Christmas, " + toName;
 }
 
+/* ============ VISITORS + SECRETS ============
+   Once the card is opened, the Google Sheet's "Visitors" tab gets one row per device: IP, country and a
+   tick for every secret found (plus the name and note if they sign; see tools/guestbook.gs).
+   Finds are remembered on the device, so a return visit adds to the same row. */
+const visitor = (() => {
+  const KEY = "card-visitor-v1", ORNAMENTS = 6;
+  let v = {}, where = {}, opened = false, sent = "", timer;
+  try { v = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
+  if (!v.id) v = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10) };
+  v.found = v.found || []; v.orn = v.orn || [];
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} };
+  const state = () => ({ vid: v.id, found: v.found, orn: v.orn.length, to: toName, ...where });
+  const live = () => opened && GUESTBOOK_URL && !/^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // local previews aren't visitors
+  const body = () => JSON.stringify({ type: "visit", ...state() });
+  function send() {
+    clearTimeout(timer); timer = 0;
+    const b = body(); if (!live() || b === sent) return;
+    sent = b;
+    fetch(GUESTBOOK_URL, { method: "POST", body: b, keepalive: true }).catch(() => { if (sent === b) sent = ""; }); // goes again with the next find
+  }
+  const soon = () => { if (!timer) timer = setTimeout(send, 3000); }; // quick finds travel together
+  function flush() { // leaving the page: a beacon still gets through
+    const b = body(); if (!live() || b === sent) return;
+    clearTimeout(timer); timer = 0;
+    if (navigator.sendBeacon && navigator.sendBeacon(GUESTBOOK_URL, b)) sent = b;
+  }
+  addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  async function locate() { // Apps Script can't see the visitor's IP, so the browser looks it up
+    for (const url of ["https://get.geojs.io/v1/ip/country.json", "https://api.country.is/"]) {
+      try {
+        const j = await (await fetch(url, { signal: AbortSignal.timeout(5000), referrerPolicy: "no-referrer" })).json();
+        if (j.ip) { where = { ip: j.ip, cc: j.country || "", country: j.name || j.country || "" }; return; }
+      } catch (_) {}
+    }
+  }
+  return {
+    state,
+    open() { if (opened) return; opened = true; keep(); if (live()) locate().then(soon); },
+    found(key) { if (v.found.includes(key)) return; v.found.push(key); keep(); soon(); },
+    ornament(n) {
+      if (v.orn.includes(n)) return;
+      v.orn.push(n); keep(); soon();
+      if (v.orn.length === ORNAMENTS) this.found("ornaments");
+    }
+  };
+})();
+
 /* ============ GOLD SPARKLE + SNOW CANVAS ============ */
 const cv = document.getElementById("sparkle"), g = cv.getContext("2d");
 let W, H, DPR = Math.min(devicePixelRatio || 1, 1.5);
@@ -1275,6 +1323,7 @@ document.getElementById("seal").addEventListener("click", e => {
   setTimeout(loadFireworks, 1500); // and the decoded clips (better: panning, layering) in the background
   setTimeout(() => cover.remove(), 850);
   startReveals();
+  visitor.open();
 });
 
 /* ============ SCROLL REVEALS ============ */
@@ -1390,7 +1439,7 @@ document.querySelectorAll(".orn").forEach(o => o.addEventListener("click", e => 
   if (ctx) chime(F(SCALE[+o.dataset.n] + 12), ctx.currentTime, 2, .4);
   burst(e.clientX, e.clientY, 22, .6);
   ornamentFx(o);
-  rung.add(o.dataset.n);
+  rung.add(o.dataset.n); visitor.ornament(o.dataset.n);
   if (rung.size === 6) { // all six rung: the tree plays a little tune and lights up
     rung.clear();
     setTimeout(() => {
@@ -1407,6 +1456,7 @@ document.querySelectorAll(".orn").forEach(o => o.addEventListener("click", e => 
 const MOUTH = { him: [.525, .534, -1], her: [.669, .508, 1] }; // x, y, drift direction
 document.querySelectorAll(".hat").forEach(h => h.addEventListener("click", e => {
   const who = h.classList.contains("her") ? "her" : "him", [mx, my, dir] = MOUTH[who];
+  visitor.found(who === "her" ? "hatNastaran" : "hatAlborz");
   sparkleSound(); burst(e.clientX, e.clientY, 18, .5); // the same sparkle chime as the card's other taps
   if (reduce) return;
   const r = getComputedStyle(h).getPropertyValue("--r").trim() || "0deg";
@@ -1514,7 +1564,7 @@ let skyLast = performance.now(), nextAmbient = 2500;
 
 const wishMsg = document.getElementById("wishMsg");
 document.getElementById("wishBtn").addEventListener("click", e => {
-  launchComet(true);
+  launchComet(true); visitor.found("wish");
   if (ctx) { // a soft rising shimmer as it flies
     [76, 79, 84, 88, 91, 96].forEach((n, i) => chime(F(n), ctx.currentTime + i * .16, 1.8, .18));
   }
@@ -1578,6 +1628,7 @@ function openGift() {
   const r = gift.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   const globe = gift.querySelector(".globe");
   if (gift.classList.contains("open")) { // already open: shake the globe, the snow swirls
+    visitor.found("globe");
     globe.classList.remove("shake"); void globe.getBoundingClientRect(); globe.classList.add("shake");
     setTimeout(() => globe.classList.remove("shake"), 1600);
     flurry();
@@ -1587,7 +1638,7 @@ function openGift() {
   }
   burst(x, y, 90, 1);
   sparkleSound([72, 76, 79, 84, 88, 91, 96]);
-  gift.classList.add("open");
+  gift.classList.add("open"); visitor.found("gift");
   setTimeout(flurry, 500);
   setTimeout(() => { const l = globe.getBoundingClientRect(); burst(l.left + l.width / 2, l.top + l.height / 2, 60, .9); }, 600);
   giftMsg.style.opacity = 0;
@@ -1609,7 +1660,7 @@ document.getElementById("celebrate").addEventListener("click", e => {
   const b = e.currentTarget;
   clearTimeout(b._t); b.classList.remove("popped", "reset"); void b.offsetWidth; b.classList.add("popped");
   b._t = setTimeout(() => { b.classList.remove("popped"); b.classList.add("reset"); b._t = setTimeout(() => b.classList.remove("reset"), 600); }, 2600);
-  corkPop(ctx.currentTime + .02);
+  corkPop(ctx.currentTime + .02); visitor.found("cork");
   const hues = ["gold", "rose", "gold", "white", "rose", "gold", "gold"];
   hues.forEach((h, i) => setTimeout(() => rocket(innerWidth * (.12 + Math.random() * .76), innerHeight * (.14 + Math.random() * .3), h), i * 320));
 });
@@ -1658,6 +1709,7 @@ for (let k = 0; k < 16; k++) { // long and short rays around the star
 svgEl("circle", { cx: 100, cy: 34, r: 20, fill: "#fff3c4", opacity: .35 }, rays);
 const SHOW_MS = 5200;
 function lightTree(e) {
+  visitor.found("treeTop");
   treeSvg.classList.add("lit", "found"); clearTimeout(lightTree.t); lightTree.t = setTimeout(() => treeSvg.classList.remove("lit"), SHOW_MS);
   sparkleSound(SCALE.map(n => n + 12).concat(96));
   const r = topStar.getBoundingClientRect(), sx = e.clientX || r.left + r.width / 2, sy = e.clientY || r.top + r.height / 2;
@@ -1732,7 +1784,7 @@ const GUESTBOOK_URL = "https://script.google.com/macros/s/AKfycbzJE-R4D19f3H4CrS
     if (!all.length) { const li = document.createElement("li"); li.className = "gb-empty"; li.textContent = "No signatures yet. Be the first!"; list.append(li); }
   }
   async function post(e) {
-    const r = await fetch(GUESTBOOK_URL, { method: "POST", body: JSON.stringify({ ...e, to: toName }) }); // plain-text body: no CORS preflight
+    const r = await fetch(GUESTBOOK_URL, { method: "POST", body: JSON.stringify({ ...visitor.state(), ...e }) }); // plain-text body: no CORS preflight
     const j = await r.json(); if (!j.ok) throw new Error(j.error || "rejected");
   }
   async function refresh() {
